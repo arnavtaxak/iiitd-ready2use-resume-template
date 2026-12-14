@@ -23,27 +23,197 @@
 
 body {
     margin: 0;
-    padding: 0;
-    background-color: var(--grey-light);
     font-family: Arial, Helvetica, sans-serif;
     color: var(--text);
-    font-size: 10pt;
-    line-height: 1.4;
+    background: #ededed;
 }
 
-h1, h2, h3, p {
+button,
+input,
+textarea,
+select {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+    border: 1px solid #808080;
+    border-radius: 5px;
+    background: white;
+    color: var(--text);
+    padding: 8px 12px;
+}
+
+button:hover {
+    background: #e8e8e8;
+}
+
+button.primary {
+    background: var(--primary);
+    border-color: var(--primary);
+    font-weight: bold;
+}
+
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+    outline: 2px solid var(--grey-dark);
+    outline-offset: 2px;
+}
+
+
+/* =========================================
+   TOP TOOLBAR
+   ========================================= */
+
+.toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    padding: 14px 24px;
+    background: #333;
+    color: white;
+    position: sticky;
+    top: 0;
+    z-index: 2;
+}
+
+.toolbar strong {
+    font-size: 19px;
+}
+
+.toolbar small {
+    display: block;
+    color: #ddd;
+    margin-top: 4px;
+}
+
+.actions {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+
+/* =========================================
+   WORKSPACE LAYOUT
+   ========================================= */
+
+.workspace {
+    display: grid;
+    grid-template-columns: minmax(300px, 360px) minmax(0, 1fr);
+    height: calc(100vh - 76px);
+}
+
+
+/* =========================================
+   LEFT SIDE EDITOR
+   ========================================= */
+
+.editor {
+    background: white;
+    padding: 20px;
+    overflow: auto;
+    border-right: 1px solid #ccc;
+}
+
+.editor h1 {
+    font-size: 21px;
     margin: 0;
 }
 
-a {
-    color: var(--grey-dark);
-    text-decoration: underline;
-    text-decoration-color: var(--primary);
-    text-underline-offset: 2px;
+.hint {
+    font-size: 13px;
+    color: #666;
+    line-height: 1.5;
 }
 
-a:hover {
-    color: var(--grey-medium);
+details {
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    margin: 12px 0;
+    padding: 12px;
+}
+
+summary {
+    font-weight: bold;
+    cursor: pointer;
+}
+
+label {
+    display: block;
+    font-size: 13px;
+    font-weight: bold;
+    margin: 12px 0 4px;
+}
+
+input:not([type=file]),
+textarea {
+    width: 100%;
+    border: 1px solid #808080;
+    border-radius: 4px;
+    padding: 8px;
+    color: #333;
+    background: white;
+}
+
+textarea {
+    resize: vertical;
+    min-height: 64px;
+}
+
+.edit-entry {
+    border-top: 1px solid #ddd;
+    margin-top: 12px;
+    padding-top: 8px;
+}
+
+.entry-tools {
+    display: flex;
+    gap: 5px;
+    flex-wrap: wrap;
+    margin: 10px 0;
+}
+
+.entry-tools button {
+    font-size: 12px;
+    padding: 5px 8px;
+}
+
+.add {
+    margin-top: 10px;
+    width: 100%;
+    border-color: var(--primary);
+}
+
+.danger {
+    margin-top: 14px;
+}
+
+
+/* =========================================
+   RIGHT SIDE LIVE PREVIEW
+   ========================================= */
+
+.preview {
+    overflow: auto;
+    min-width: 0;
+    padding: 18px;
+}
+
+.preview-bar {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 12px;
+    font-size: 13px;
+}
+
+.paper-scroll {
+    overflow: auto;
+    padding-bottom: 15px;
 }
 
 
@@ -54,15 +224,25 @@ a:hover {
 .resume {
     width: 210mm;
     min-height: 297mm;
-    margin: 20px auto;
     padding: 12mm;
-    background-color: var(--background);
-    box-shadow: 0 3px 15px rgba(51, 51, 51, 0.2);
+    margin: 0 auto;
+    background: white;
+    box-shadow: 0 2px 10px #0002;
+    font-size: 10pt;
+    line-height: 1.35;
+    overflow-wrap: anywhere;
+}
+
+.resume h1,
+.resume h2,
+.resume h3,
+.resume p {
+    margin: 0;
 }
 
 
 /* =========================================
-   HEADER
+   RESUME HEADER
    ========================================= */
 
 .resume-header {
@@ -80,20 +260,17 @@ a:hover {
 
 .personal-info {
     text-align: center;
+    grid-column: 2;
 }
 
 .personal-info h1 {
     font-size: 24pt;
-    font-weight: 700;
-    color: var(--text);
     line-height: 1.15;
     margin-bottom: 5px;
 }
 
 .personal-info p {
-    font-size: 10pt;
     color: var(--grey-medium);
-    line-height: 1.4;
     margin: 2px 0;
 }
 
@@ -105,16 +282,21 @@ a:hover {
 .contact-info {
     display: flex;
     justify-content: center;
-    align-items: center;
     flex-wrap: wrap;
     gap: 8px;
-    margin-top: 9px;
-    margin-bottom: 15px;
+    margin: 9px 0 15px;
     font-size: 9pt;
-    color: var(--grey-dark);
 }
 
-.contact-info span {
+.contact-info a,
+.resume a {
+    color: var(--grey-dark);
+    text-decoration: underline;
+    text-decoration-color: var(--primary);
+    text-underline-offset: 2px;
+}
+
+.contact-info span.separator {
     color: var(--primary);
 }
 
@@ -129,15 +311,13 @@ a:hover {
 
 .resume-section h2 {
     font-size: 11.5pt;
-    font-weight: 700;
     text-transform: uppercase;
     letter-spacing: 0.7px;
     color: var(--grey-dark);
-
     border-bottom: 1.5px solid var(--primary);
-
     padding-bottom: 3px;
     margin-bottom: 6px;
+    break-after: avoid;
 }
 
 .resume-section p {
@@ -146,7 +326,7 @@ a:hover {
 
 
 /* =========================================
-   INDIVIDUAL ENTRIES
+   INDIVIDUAL RESUME ENTRIES
    ========================================= */
 
 .entry {
@@ -154,7 +334,8 @@ a:hover {
     break-inside: avoid;
 }
 
-.entry-header {
+.entry-header,
+.entry-subheader {
     display: flex;
     justify-content: space-between;
     align-items: baseline;
@@ -163,30 +344,24 @@ a:hover {
 
 .entry-header h3 {
     font-size: 10.5pt;
-    font-weight: 700;
-    color: var(--text);
 }
 
 .entry-subheader {
-    display: flex;
-    justify-content: space-between;
-    align-items: baseline;
-    gap: 10px;
-    font-size: 10pt;
     color: var(--grey-dark);
 }
 
-.date {
+.date,
+.technology {
     font-size: 9pt;
     color: var(--grey-medium);
+}
+
+.date {
     white-space: nowrap;
 }
 
 .technology {
-    font-size: 9pt;
     font-style: italic;
-    color: var(--grey-medium);
-    margin-top: 2px;
 }
 
 
@@ -194,46 +369,18 @@ a:hover {
    BULLET POINTS
    ========================================= */
 
-ul {
+.resume ul {
     margin: 4px 0;
     padding-left: 17px;
 }
 
-li {
+.resume li {
     padding-left: 2px;
     margin-bottom: 2px;
 }
 
-li::marker {
+.resume li::marker {
     color: var(--primary);
-}
-
-
-/* =========================================
-   SAVE AS PDF BUTTON
-   ========================================= */
-
-.print-button {
-    display: block;
-    margin: 20px auto 30px;
-    padding: 12px 25px;
-
-    background-color: var(--primary);
-    color: var(--text);
-
-    border: none;
-    border-radius: 5px;
-
-    font-family: inherit;
-    font-size: 11pt;
-    font-weight: bold;
-
-    cursor: pointer;
-}
-
-.print-button:hover {
-    background-color: var(--grey-dark);
-    color: var(--background);
 }
 
 
@@ -241,48 +388,30 @@ li::marker {
    MOBILE RESPONSIVENESS
    ========================================= */
 
-@media screen and (max-width: 820px) {
+@media screen and (max-width: 800px) {
 
-    .resume {
-        width: calc(100% - 20px);
-        min-height: auto;
-        padding: 20px;
-        margin: 10px auto;
-    }
-
-    .resume-header {
-        grid-template-columns: 65px minmax(0, 1fr) 65px;
-        gap: 5px;
-    }
-
-    .college-logo {
-        width: 65px;
-    }
-
-    .personal-info h1 {
-        font-size: 20pt;
-    }
-
-    .personal-info p {
-        font-size: 9pt;
-    }
-
-    .entry-header,
-    .entry-subheader {
+    .toolbar {
+        position: static;
         flex-wrap: wrap;
-        gap: 2px 10px;
+        padding: 12px;
     }
 
-}
-
-@media screen and (max-width: 480px) {
-
-    .resume-header {
-        grid-template-columns: 1fr;
+    .workspace {
+        display: block;
+        height: auto;
     }
 
-    .college-logo {
-        margin: 0 auto;
+    .editor,
+    .preview {
+        overflow: visible;
+    }
+
+    .preview {
+        padding: 10px;
+    }
+
+    .paper-scroll {
+        overflow: auto;
     }
 
 }
@@ -299,10 +428,24 @@ li::marker {
 
 @media print {
 
-    html, body {
-        background-color: var(--background);
-        margin: 0;
+    body {
+        background: white;
+    }
+
+    .toolbar,
+    .editor,
+    .preview-bar {
+        display: none !important;
+    }
+
+    .workspace,
+    .preview,
+    .paper-scroll {
+        display: block;
+        height: auto;
+        overflow: visible;
         padding: 0;
+        margin: 0;
     }
 
     .resume {
@@ -313,21 +456,105 @@ li::marker {
         box-shadow: none;
     }
 
-    .print-button {
-        display: none;
-    }
-
-    .resume-section h2 {
-        break-after: avoid;
-    }
-
-    .entry {
-        break-inside: avoid;
-    }
-
     * {
         -webkit-print-color-adjust: exact;
         print-color-adjust: exact;
     }
 
+}
+
+/* =========================================
+   VERSION 2.1 IMPROVEMENTS
+   ========================================= */
+
+
+/* Display full profile links */
+
+.contact-info a {
+    overflow-wrap: anywhere;
+}
+
+
+/* Technical skills: two-column alignment */
+
+.skill-row {
+    display: grid;
+    grid-template-columns: 36% minmax(0, 1fr);
+    gap: 12px;
+    align-items: baseline;
+    margin-bottom: 4px;
+}
+
+.skill-label {
+    font-weight: bold;
+    color: var(--text);
+}
+
+.skill-value {
+    font-weight: normal;
+    color: var(--text);
+}
+
+
+/* Grade formatting */
+
+.grade {
+    font-weight: normal;
+    text-align: right;
+}
+
+.grade strong {
+    font-weight: bold;
+}
+
+
+/* Custom sections */
+
+.custom-section-editor {
+    border: 1px solid var(--primary);
+    border-radius: 5px;
+    padding: 12px;
+    margin-top: 15px;
+}
+
+.custom-section-editor h2 {
+    font-size: 15px;
+    margin: 0 0 10px;
+}
+
+.custom-section-card {
+    border: 1px solid #cccccc;
+    border-radius: 5px;
+    padding: 10px;
+    margin-top: 12px;
+}
+
+.custom-section-card input {
+    margin-bottom: 5px;
+}
+
+.add-section {
+    width: 100%;
+    margin-top: 12px;
+    background: var(--primary);
+    border-color: var(--primary);
+    font-weight: bold;
+}
+
+button:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+.custom-entry-description {
+    white-space: pre-line;
+}
+
+.editor select {
+    width: 100%;
+    padding: 8px;
+    border: 1px solid var(--grey-light);
+    border-radius: 4px;
+    background: white;
+    color: var(--text);
 }

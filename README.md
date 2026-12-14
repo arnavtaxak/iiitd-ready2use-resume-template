@@ -1,128 +1,76 @@
 
-# IIITD Resume Template
+# IIITD Resume Builder — Version 2.1
 
-A minimal, customizable resume template inspired by the visual identity of Indraprastha Institute of Information Technology, Delhi (IIIT Delhi). Built with HTML and CSS for students preparing for internships and placements.
+An unofficial, client-side resume builder inspired by IIIT Delhi's teal and grey visual identity. No account, backend or installation is required for the hosted version.
 
-## Features
+## Use
 
-- Clean, single-column layout with IIITD-inspired teal and grey colours.
-- A4 print layout and built-in **Save as PDF** button.
-- Clickable email, phone, GitHub and LinkedIn links.
-- Reusable sections for education, technical skills, projects, experience, achievements and positions of responsibility.
-- Responsive layout for mobile devices.
-- No external libraries, dependencies or installation required.
+Open the GitHub Pages website, fill in the editor, and watch the A4 preview update.
+
+Expand sections to add, remove or reorder entries. Empty sections are hidden.
+
+Enter full `https://` URLs for profile and project links. Use one line per bullet point.
+
+- **Save as PDF:** Select A4, portrait, default margins, 100% scale, disable headers and footers and enable background graphics. Check the actual print preview for page count.
+- **Export data:** Download a JSON backup of your details.
+- **Import data:** Restore a previously exported JSON file.
+- **Reset all data:** Clear the editor back to its starting values.
+
+Data is saved in localStorage on the current browser and origin. It is not sent to a backend.
+
+Clearing browser data removes the saved copy; keep a JSON backup.
+
+JSON exports contain personal information and should not be committed to a public repository.
+
+## Development
+
+Open the folder with VS Code and use Live Server (or another local static server).
+
+The project uses HTML, CSS and vanilla JavaScript.
 
 ## Project Structure
 
 ```text
-iiitd-resume-template/
-├── index.html       # Resume content and structure
-├── style.css        # Layout, colours and print styling
-├── assets/
-│   └── logo.webp    # College logo
-└── README.md        # Documentation
+iiitd-ready2use-resume-template/
+├── index.html
+├── style.css
+├── script.js
+├── README.md
+├── .gitignore
+└── assets/
+    └── logo.webp
 ```
 
-## Getting Started
+- `index.html` — Editor and preview structure.
+- `style.css` — IIITD colours, layout and A4 print styling.
+- `script.js` — State, forms, live rendering and local storage.
+- `assets/logo.webp` — College logo.
 
-1. Download this repository using **Code > Download ZIP**, or fork it to your GitHub account.
-2. Extract the files if you downloaded the ZIP.
-3. Open the project folder in VS Code or any text editor.
-4. Open `index.html` in your browser to preview the resume.
-5. Edit the placeholder information in `index.html` and refresh the browser.
+## Deploy
 
-You can also use the Live Server extension in VS Code for automatic browser refresh while editing.
+Upload the files to your GitHub repository.
 
-## Customization
+In Settings > Pages, select Deploy from a branch, main, / (root), then Save.
 
-Edit `index.html` to update:
+The website requires no build step.
 
-- Personal information
-- Contact details and social links
-- Education
-- Technical skills
-- Projects
-- Experience
-- Achievements
-- Positions of responsibility
+## Branding and Acknowledgements
 
-Duplicate an existing `.entry` block to add another project or experience. Remove sections that do not apply to you.
 
-Edit `style.css` to change fonts, spacing, logo size or colours.
 
-## Colour Palette
+This project is not endorsed by IIIT Delhi. The logo belongs to its respective rights holder.
 
-The template follows the IIIT Delhi colour scheme. All colours are defined as CSS variables in the `:root` selector of `style.css`.
+Verify logo usage permission and placement-cell resume requirements before public distribution or submission.
 
-| Colour | Hex Code |
-| --- | --- |
-| IIITD Teal | `#3FADA8` |
-| Light Grey | `#808080` |
-| Medium Grey | `#666666` |
-| Dark Grey | `#4D4D4D` |
-| Charcoal | `#333333` |
-| White | `#FFFFFF` |
+## What's New in Version 2.1
 
-## Export as PDF
-
-1. Open `index.html` in Chrome or Edge.
-2. Click **Save as PDF** at the bottom of the page, or press `Ctrl + P`.
-3. Use the following print settings:
-
-   | Setting | Value |
-   | --- | --- |
-   | Destination | Save as PDF |
-   | Paper size | A4 |
-   | Layout | Portrait |
-   | Margins | Default |
-   | Scale | 100% |
-   | Headers and footers | Off |
-   | Background graphics | On |
-
-4. Check the print preview and save the PDF.
-
-The print button is automatically hidden in the PDF.
-
-The number of pages depends on the amount of content. Adjust the content and spacing if necessary to maintain a single-page resume.
-
-## Host on GitHub Pages
-
-1. Upload the project files to your GitHub repository.
-2. Open the repository's **Settings > Pages**.
-3. Under **Build and deployment**, select **Deploy from a branch**.
-4. Select the `main` branch and `/ (root)` folder.
-5. Click **Save**.
-6. Once deployed, GitHub will display your website URL.
-
-Keep placeholder contact details in the public template if you do not want to publish your personal information.
-
-## Technologies Used
-
-- HTML5
-- CSS3
-- CSS Flexbox
-- CSS Grid
-- CSS Custom Properties
-- CSS Media Queries
-
-## Contributing
-
-Suggestions, bug reports and improvements are welcome.
-
-If you would like to contribute, feel free to open an issue or submit a pull request.
-
-## Acknowledgements
-
-- IIIT Delhi for the inspiration behind the colour palette and visual identity.
-
-## Disclaimer
-
-This is an unofficial, student-created template and is not affiliated with or endorsed by IIIT Delhi. The institute logo belongs to its respective rights holder.
-
-Check applicable logo usage and placement-cell resume requirements before distributing or submitting the template.
-
----
-
-Made for the IIIT Delhi student community.
-
-If you find this template useful, consider giving the repository a star!
+- Visible and clickable GitHub and LinkedIn profile URLs.
+- Automatic HTTPS prefix for profile and project URLs.
+- Two-column technical skills layout.
+- Separate grade labels and grade values.
+- Support for CGPA, GPA, grades, percentages and marks.
+- Unlimited practical customization through user-defined sections.
+- Custom sections with bullet points or detailed entries.
+- Add, remove and reorder custom sections.
+- Custom section data included in auto-save and JSON backups.
+- Backward compatibility with Version 2.0 resume data.

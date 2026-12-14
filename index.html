@@ -3,259 +3,97 @@
 <html lang="en">
 
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>IIITD Resume</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>IIITD Resume Builder</title>
+
     <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
 </head>
 
 <body>
 
-    <main class="resume">
+    <!-- TOP TOOLBAR -->
 
-        <!-- ================= HEADER ================= -->
+    <header class="toolbar">
 
-        <header class="resume-header">
+        <div>
+            <strong>IIITD Resume Builder</strong>
+            <small>Version 2.1 · Unofficial student project</small>
+        </div>
 
-            <img src="assets/logo.webp"
-                 alt="IIIT Delhi Logo"
-                 class="college-logo">
+        <div class="actions">
 
-            <div class="personal-info">
-                <h1>Your Name</h1>
-                <p>B.Tech - Computer Science and Engineering</p>
-                <p>Indraprastha Institute of Information Technology, Delhi</p>
-            </div>
+            <button id="export">Export data</button>
 
-        </header>
+            <button id="import">Import data</button>
 
-        <!-- ================= CONTACT ================= -->
+            <input id="file"
+                   type="file"
+                   accept=".json,application/json"
+                   hidden>
 
-        <div class="contact-info">
-
-            <a href="mailto:yourname@iiitd.ac.in">
-                yourname@iiitd.ac.in
-            </a>
-
-            <span>|</span>
-
-            <a href="tel:+910000000000">
-                +91 XXXXX XXXXX
-            </a>
-
-            <span>|</span>
-
-            <a href="https://github.com/username">
-                GitHub
-            </a>
-
-            <span>|</span>
-
-            <a href="https://linkedin.com/in/username">
-                LinkedIn
-            </a>
+            <button id="print" class="primary">
+                Save as PDF
+            </button>
 
         </div>
 
-        <!-- ================= EDUCATION ================= -->
+    </header>
 
-        <section class="resume-section">
 
-            <h2>Education</h2>
+    <!-- MAIN WORKSPACE -->
 
-            <div class="entry">
+    <main class="workspace">
 
-                <div class="entry-header">
-                    <h3>IIIT Delhi</h3>
-                    <span class="date">20XX - Present</span>
-                </div>
+        <!-- RESUME EDITOR -->
 
-                <div class="entry-subheader">
-                    <span>B.Tech in Computer Science and Engineering</span>
-                    <strong>CGPA: X.XX/10</strong>
-                </div>
+        <aside class="editor">
 
-            </div>
+            <h1>Build your resume</h1>
 
-            <div class="entry">
-
-                <div class="entry-header">
-                    <h3>School Name</h3>
-                    <span class="date">20XX</span>
-                </div>
-
-                <div class="entry-subheader">
-                    <span>Class XII - CBSE</span>
-                    <strong>XX%</strong>
-                </div>
-
-            </div>
-
-            <div class="entry">
-
-                <div class="entry-header">
-                    <h3>School Name</h3>
-                    <span class="date">20XX</span>
-                </div>
-
-                <div class="entry-subheader">
-                    <span>Class X - CBSE</span>
-                    <strong>XX%</strong>
-                </div>
-
-            </div>
-
-        </section>
-
-        <!-- ================= TECHNICAL SKILLS ================= -->
-
-        <section class="resume-section">
-
-            <h2>Technical Skills</h2>
-
-            <p>
-                <strong>Programming Languages:</strong>
-                C, C++, Python, Java
+            <p class="hint">
+                Edit the fields below. Your preview updates instantly.
+                Data stays in this browser unless you export it.
             </p>
 
-            <p>
-                <strong>Technologies:</strong>
-                HTML, CSS, JavaScript
-            </p>
+            <p id="status" role="status" class="hint"></p>
 
-            <p>
-                <strong>Tools:</strong>
-                Git, GitHub, Linux, VS Code
-            </p>
+            <!-- JavaScript generates input fields here -->
 
-            <p>
-                <strong>Relevant Coursework:</strong>
-                Data Structures and Algorithms, Operating Systems,
-                Object-Oriented Programming, Discrete Mathematics
-            </p>
+            <div id="fields"></div>
 
-        </section>
+            <button id="reset" class="danger">
+                Reset all data
+            </button>
 
-        <!-- ================= PROJECTS ================= -->
+        </aside>
 
-        <section class="resume-section">
 
-            <h2>Projects</h2>
+        <!-- LIVE RESUME PREVIEW -->
 
-            <div class="entry">
+        <section class="preview" aria-label="Resume preview">
 
-                <div class="entry-header">
-                    <h3>
-                        Project Name |
-                        <a href="https://github.com/username/project">
-                            GitHub
-                        </a>
-                    </h3>
+            <div class="preview-bar">
 
-                    <span class="date">Month 20XX</span>
-                </div>
+                <strong>Live preview · A4</strong>
 
-                <p class="technology">Technology 1, Technology 2, Technology 3</p>
-
-                <ul>
-                    <li>Describe the problem your project solves.</li>
-                    <li>Explain the technical implementation.</li>
-                    <li>Highlight measurable results or key features.</li>
-                </ul>
+                <span id="overflow" role="status"></span>
 
             </div>
 
-            <div class="entry">
+            <div class="paper-scroll">
 
-                <div class="entry-header">
-                    <h3>
-                        Project Name |
-                        <a href="https://github.com/username/project">
-                            GitHub
-                        </a>
-                    </h3>
+                <!-- JavaScript generates resume content here -->
 
-                    <span class="date">Month 20XX</span>
-                </div>
-
-                <p class="technology">Technology 1, Technology 2, Technology 3</p>
-
-                <ul>
-                    <li>Describe the objective of the project.</li>
-                    <li>Explain your individual contribution.</li>
-                    <li>Mention important technical challenges you solved.</li>
-                </ul>
-
-            </div>
-
-        </section>
-
-        <!-- ================= EXPERIENCE ================= -->
-
-        <section class="resume-section">
-
-            <h2>Experience</h2>
-
-            <div class="entry">
-
-                <div class="entry-header">
-                    <h3>Organization Name</h3>
-                    <span class="date">Month 20XX - Month 20XX</span>
-                </div>
-
-                <p class="technology">Position / Role</p>
-
-                <ul>
-                    <li>Describe your responsibilities and contributions.</li>
-                    <li>Highlight the impact of your work.</li>
-                </ul>
-
-            </div>
-
-        </section>
-
-        <!-- ================= ACHIEVEMENTS ================= -->
-
-        <section class="resume-section">
-
-            <h2>Achievements</h2>
-
-            <ul>
-                <li>Achievement or competitive programming accomplishment.</li>
-                <li>Hackathon participation or award.</li>
-                <li>Academic achievement or certification.</li>
-            </ul>
-
-        </section>
-
-        <!-- ================= POSITIONS OF RESPONSIBILITY ================= -->
-
-        <section class="resume-section">
-
-            <h2>Positions of Responsibility</h2>
-
-            <div class="entry">
-
-                <div class="entry-header">
-                    <h3>Position - Club / Organization</h3>
-                    <span class="date">20XX - Present</span>
-                </div>
-
-                <ul>
-                    <li>Describe your role and contributions.</li>
-                </ul>
+                <article id="resume" class="resume"></article>
 
             </div>
 
         </section>
 
     </main>
-
-    <!-- ================= PDF BUTTON ================= -->
-
-    <button class="print-button" onclick="window.print()">
-        Save as PDF
-    </button>
 
 </body>
 
