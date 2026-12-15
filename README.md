@@ -1,6 +1,8 @@
 
 # IIITD Resume Builder — Version 2.1
 
+[![Create Your Resume](https://img.shields.io/badge/Create_Your_Resume-3FADA8?style=for-the-badge)](https://arnavtaxak.github.io/iiitd-ready2use-resume-template/)
+
 An unofficial, client-side resume builder inspired by IIIT Delhi's teal and grey visual identity. No account, backend or installation is required for the hosted version.
 
 ## Use
